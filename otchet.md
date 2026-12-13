@@ -49,7 +49,7 @@ CIDR подсети: `10.74.74.0/24`
 
 ![Виртуальная машина](08.webp)
 
-![Сетевой интерфейс](images/04-vm-network.webp)
+![Сетевой интерфейс](07.webp)
 
 ### Подключение по SSH
 
@@ -60,19 +60,11 @@ hostname
 ip -brief address
 ```
 
-![Результат команд](images/05-ssh-commands.webp)
+![Результат команд](11.webp)
 
 ## 8 баллов — ВМ за балансировщиком
 
 Создан внешний балансировщик `traktor-balancer` с публичным IP-адресом `89.169.155.105`. Настроен слушатель на порту 80. В целевую группу `traktor-group` добавлены обе виртуальные машины.
-
-### Проверка состояния целевой группы
-
-Обе виртуальные машины отображались со статусом `Healthy`.
-
-![Целевая группа](images/04-target-group.webp)
-
-![Обе ВМ Healthy](images/05-healthy.webp)
 
 ### Распределение запросов между двумя ВМ
 
@@ -86,7 +78,7 @@ done
 
 Получены ответы от обоих веб-серверов.
 
-![Ответы от karpovich и shabanov](images/06-balancing.webp)
+![Ответы от karpovich и shabanov](06.webp)
 
 ### Отказ одного HTTP-сервиса
 
@@ -97,12 +89,13 @@ sudo systemctl stop nginx
 sudo systemctl is-active nginx
 ```
 
-![Остановка Nginx](images/07-stop-nginx.webp)
+![Остановка Nginx](05.webp)
 
 После срабатывания health checks ВМ `karpovich` получила статус `Unhealthy`, а `shabanov` осталась `Healthy`.
 
-![Результат health checks](images/08-unhealthy.webp)
+![Остановка Nginx](04.webp)
 
 При повторной серии запросов к балансировщику ответы поступали только от `shabanov`.
 
-![Ответы оставшейся ВМ](images/09-failover.webp)
+![Результат health checks](03.webp)
+
