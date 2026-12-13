@@ -99,3 +99,8 @@ sudo systemctl is-active nginx
 
 ![Результат health checks](03.webp)
 
+После перезапуска Nginx на `karpovich` балансировщик снова работает корректно.
+
+![Результат health checks](02.webp)
+
+![Ответы от karpovich и shabanov](06.webp)
